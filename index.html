@@ -92,53 +92,14 @@
             gap: 16px;
         }
 
-        /* Header de la app */
-        .app-header {
+        /* Fila superior: pestañas desplazables + botón de tema fijo */
+        .tabs-row {
             display: flex;
-            align-items: center;
-            justify-content: space-between;
-            padding-bottom: 4px;
+            align-items: stretch;
+            gap: 8px;
+            min-width: 0;
         }
-        .brand {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-        }
-        .brand-badge {
-            width: 34px;
-            height: 34px;
-            border-radius: 10px;
-            background: linear-gradient(135deg, var(--primary), #6366f1);
-            color: #fff;
-            display: grid;
-            place-items: center;
-            font-weight: 800;
-            font-size: 0.95rem;
-            box-shadow: 0 4px 12px rgba(37, 99, 235, 0.3);
-        }
-        .brand-title {
-            margin: 0;
-            font-size: 1.15rem;
-            font-weight: 800;
-            letter-spacing: 0.04em;
-        }
-        .theme-toggle {
-            width: 38px;
-            height: 38px;
-            border-radius: 50%;
-            border: 1px solid var(--border);
-            background: var(--surface-2);
-            color: var(--text);
-            cursor: pointer;
-            display: grid;
-            place-items: center;
-            font-size: 0.95rem;
-            transition: transform 0.15s ease, background-color 0.2s ease;
-        }
-        .theme-toggle:hover { background: var(--surface-hover); }
-        .theme-toggle:active { transform: scale(0.94); }
 
-        /* Pestañas modernas tipo píldora */
         .tabs-container {
             display: flex;
             gap: 8px;
@@ -148,9 +109,38 @@
             border: 1px solid var(--border);
             border-radius: var(--radius-md);
             align-items: center;
+            flex: 1 1 auto;
+            min-width: 0;
             scrollbar-width: none;
         }
         .tabs-container::-webkit-scrollbar { display: none; }
+
+        .tabs-list {
+            display: flex;
+            gap: 8px;
+            align-items: center;
+            flex-shrink: 0;
+        }
+
+        .theme-toggle {
+            width: 50px;
+            border-radius: var(--radius-md);
+            border: 1px solid var(--border);
+            background: var(--surface-2);
+            color: var(--text-muted);
+            cursor: pointer;
+            display: grid;
+            place-items: center;
+            font-size: 0.96rem;
+            flex-shrink: 0;
+            transition: transform 0.15s ease, background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+        }
+        .theme-toggle:hover {
+            color: var(--text);
+            background: var(--surface-hover);
+            border-color: var(--border-strong);
+        }
+        .theme-toggle:active { transform: scale(0.94); }
 
         .tab {
             background: transparent;
@@ -468,8 +458,6 @@
             box-shadow: var(--shadow);
         }
         html.folium-locked #foliumAccess { display: block; }
-        #foliumAccess .brand-badge { margin: 0 auto 12px; width: 46px; height: 46px; font-size: 1.2rem; border-radius: 14px; }
-        #foliumAccess h2 { text-align: center; margin: 0 0 22px; font-size: 1.35rem; letter-spacing: 0.05em; }
         #foliumAccess input {
             width: 100%;
             padding: 13px 14px;
@@ -534,8 +522,6 @@
 </head>
 <body>
 <section id="foliumAccess" aria-label="Acceso a FOLIUM">
-  <div class="brand-badge">F</div>
-  <h2>FOLIUM</h2>
   <form id="foliumAccessForm">
     <label for="foliumPassword">Contraseña de acceso</label>
     <input type="password" id="foliumPassword" autocomplete="current-password" required placeholder="Escribe la contraseña">
@@ -569,17 +555,14 @@
 </div>
 
 <div class="container">
-    <header class="app-header">
-        <div class="brand">
-            <div class="brand-badge">F</div>
-            <h1 class="brand-title">FOLIUM</h1>
+    <div class="tabs-row">
+        <div class="tabs-container" id="tabsBar">
+            <div class="tabs-list" id="tabsList"></div>
         </div>
         <button type="button" id="themeToggle" class="theme-toggle" aria-label="Cambiar tema claro/oscuro" title="Cambiar tema">
             <i class="fa-solid fa-moon"></i>
         </button>
-    </header>
-
-    <div class="tabs-container" id="tabsBar"></div>
+    </div>
 
     <label for="imageLoader" id="uploadLabel" class="custom-file-upload">
         <i class="fa-solid fa-cloud-arrow-up"></i> Seleccionar Plantilla
@@ -754,7 +737,7 @@
     }
 
     function renderTabs() {
-        const bar = document.getElementById('tabsBar');
+        const bar = document.getElementById('tabsList');
         bar.innerHTML = '';
         proyectos.forEach(p => {
             const btn = document.createElement('button');
